@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>生日快乐！</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <canvas id="bg-canvas"></canvas>
+    <div id="app">
+        <!-- 场景 0: 输入姓名 -->
+        <div id="scene-input" class="scene active">
+            <div class="input-container">
+                <h2>请输入寿星的名字：</h2>
+                <input type="text" id="name-input" placeholder="例如：小明">
+                <button id="start-btn" class="btn">开始惊喜</button>
+            </div>
+        </div>
+
+        <!-- 场景 1: 倒计时 -->
+        <div id="scene-countdown" class="scene">
+            <div class="countdown-container">
+                <h1 id="countdown-number">3</h1>
+                <p>准备好了吗？</p>
+            </div>
+        </div>
+
+        <!-- 场景 2: 蛋糕与许愿 -->
+        <div id="scene-cake" class="scene">
+            <div class="cake-container">
+                <div class="cake">
+                    <div class="candles">
+                        <!-- 蜡烛会通过 JS 动态生成 -->
+                    </div>
+                    <div class="cake-tag">20</div>
+                </div>
+                <div id="wish-timer" class="timer">10</div>
+                <button id="wish-btn" class="btn hidden">许个愿吧 (点击吹灭蜡烛)</button>
+                <div id="wish-message" class="hidden">闭上眼，静静许下你的愿望...</div>
+            </div>
+        </div>
+
+        <!-- 场景 3: 弹出祝福语 -->
+        <div id="scene-wishes" class="scene">
+            <div id="wishes-container"></div>
+        </div>
+
+        <!-- 场景 4: 最终祝福 -->
+        <div id="scene-final" class="scene">
+            <div class="final-container">
+                <h1 class="fade-in-up">XX</h1>
+                <h2 class="fade-in-up delay-1">生日快乐！</h2>
+                <div class="balloons"></div>
+            </div>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>

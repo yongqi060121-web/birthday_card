@@ -1,0 +1,319 @@
+:root {
+    --primary-color: #6a5acd; /* 蓝色偏紫 */
+    --secondary-color: #32cd32; /* 绿色 */
+    --accent-color: #9370db; /* 紫色 */
+    --bg-color: #000;
+    --text-color: #fff;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    font-family: 'PingFang SC', 'Microsoft YaHei', sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    overflow: hidden;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+#bg-canvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+    pointer-events: none;
+}
+
+#app {
+    width: 100%;
+    height: 100%;
+    position: relative;
+    z-index: 1;
+}
+
+.scene {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: none;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    transition: opacity 1s ease-in-out;
+    opacity: 0;
+}
+
+.scene.active {
+    display: flex;
+    opacity: 1;
+}
+
+/* 场景 0: 输入姓名 */
+.input-container {
+    text-align: center;
+}
+
+#name-input {
+    padding: 10px;
+    font-size: 1.2rem;
+    border: 2px solid var(--primary-color);
+    border-radius: 10px;
+    margin-bottom: 20px;
+    outline: none;
+    background: rgba(255, 255, 255, 0.1);
+    color: white;
+}
+
+/* 场景 1: 倒计时 */
+#countdown-number {
+    font-size: 8rem;
+    color: var(--accent-color);
+    animation: pulse 1s infinite alternate;
+}
+
+@keyframes pulse {
+    from { transform: scale(1); }
+    to { transform: scale(1.1); }
+}
+
+/* 场景 2: 蛋糕与许愿 */
+.cake-container {
+    text-align: center;
+}
+
+.cake {
+    width: 250px;
+    height: 150px;
+    background-color: #f39c12;
+    border-radius: 20px 20px 10px 10px;
+    position: relative;
+    margin: 80px auto 50px;
+    box-shadow: 0 10px 0 #d35400;
+}
+
+.cake::before {
+    content: '';
+    width: 270px;
+    height: 25px;
+    background-color: #ecf0f1;
+    position: absolute;
+    top: 35px;
+    left: -10px;
+    border-radius: 10px;
+}
+
+.cake::after {
+    content: '';
+    width: 270px;
+    height: 25px;
+    background-color: #ecf0f1;
+    position: absolute;
+    top: 85px;
+    left: -10px;
+    border-radius: 10px;
+}
+
+.cake-tag {
+    position: absolute;
+    top: -65px; /* 向上移动，底部通过伪元素连接蛋糕 */
+    left: 50%;
+    transform: translateX(-50%);
+    background: #e74c3c;
+    color: white;
+    font-size: 1.8rem;
+    font-weight: bold;
+    padding: 5px 12px;
+    border-radius: 10px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+    z-index: 10;
+    border: 2px solid #fff;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* 柱子支架部分 */
+.cake-tag::after {
+    content: '';
+    position: absolute;
+    bottom: -35px;
+    width: 8px;
+    height: 35px;
+    background: linear-gradient(#d35400, #f39c12); /* 渐变色柱子 */
+    z-index: -1;
+    box-shadow: 2px 0 8px rgba(0,0,0,0.4);
+    border-radius: 4px;
+}
+
+.candles {
+    position: absolute;
+    top: -45px;
+    width: 100%;
+    display: flex;
+    justify-content: space-around;
+    padding: 0 20px;
+    box-sizing: border-box;
+}
+
+.candle {
+    width: 8px;
+    height: 40px;
+    background-color: #e74c3c;
+    position: relative;
+    z-index: 5;
+}
+
+.flame {
+    width: 10px;
+    height: 18px;
+    background-color: #f1c40f;
+    border-radius: 50% 50% 20% 20%;
+    position: absolute;
+    top: -18px;
+    left: -1px;
+    animation: flicker 0.1s infinite alternate;
+    box-shadow: 0 0 10px #f1c40f;
+}
+
+.flame.off {
+    display: none;
+}
+
+@keyframes flicker {
+    from { opacity: 0.8; transform: scale(1); }
+    to { opacity: 1; transform: scale(1.1); }
+}
+
+.timer {
+    font-size: 3rem;
+    color: var(--primary-color);
+    margin: 20px 0;
+    font-weight: bold;
+}
+
+.btn {
+    padding: 12px 25px;
+    font-size: 1.2rem;
+    background-color: var(--primary-color);
+    color: white;
+    border: none;
+    border-radius: 25px;
+    cursor: pointer;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+    transition: transform 0.2s, background-color 0.2s;
+}
+
+.btn:hover {
+    transform: translateY(-3px);
+    background-color: var(--accent-color);
+}
+
+.hidden {
+    display: none;
+}
+
+#wish-message {
+    margin-top: 20px;
+    font-size: 1.5rem;
+    color: #fff;
+    text-shadow: 0 0 10px var(--primary-color);
+    animation: fadeIn 1s;
+}
+
+/* 场景 3: 弹出祝福语 */
+#wishes-container {
+    position: relative;
+    width: 100%;
+    height: 100%;
+}
+
+.wish-bubble {
+    position: absolute;
+    padding: 12px 24px;
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(5px);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    border-radius: 30px;
+    color: white;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+    font-size: 1.2rem;
+    white-space: nowrap;
+    animation: popIn 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+}
+
+@keyframes popIn {
+    0% { transform: scale(0); opacity: 0; }
+    100% { transform: scale(1); opacity: 1; }
+}
+
+/* 场景 4: 最终祝福 */
+.final-container {
+    text-align: center;
+}
+
+.final-container h1 {
+    font-size: 5rem;
+    margin: 0;
+    background: linear-gradient(to right, #4169e1, #9370db);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    text-shadow: 0 0 25px rgba(147, 112, 219, 0.6);
+    font-weight: bold;
+}
+
+.final-container h2 {
+    font-size: 3.5rem;
+    margin: 10px 0;
+    background: linear-gradient(to right, #4169e1, #9370db); /* 蓝到紫 */
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    text-shadow: 0 0 20px rgba(147, 112, 219, 0.5);
+    font-weight: bold;
+}
+
+.fade-in-up {
+    animation: fadeInUp 1s forwards;
+    opacity: 0;
+}
+
+.delay-1 { animation-delay: 0.5s; }
+
+@keyframes fadeInUp {
+    from { transform: translateY(50px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+}
+
+.balloons {
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    height: 100px;
+    display: flex;
+    justify-content: space-around;
+}
+
+.balloon {
+    width: 30px;
+    height: 40px;
+    border-radius: 50% 50% 50% 50% / 40% 40% 60% 60%;
+    animation: float 5s infinite ease-in;
+    position: absolute;
+    bottom: -50px;
+}
+
+@keyframes float {
+    0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+    100% { transform: translateY(-110vh) rotate(20deg); opacity: 0; }
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
